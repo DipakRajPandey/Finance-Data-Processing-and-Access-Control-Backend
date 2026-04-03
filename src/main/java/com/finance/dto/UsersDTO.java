@@ -16,8 +16,7 @@ public class UsersDTO {
 	private String name;
 	private String email;
 	private String password;
-	@Enumerated(EnumType.STRING)
-	private Role role;
+	private String role;
 	
-	private boolean active;
+	private Boolean active;
 }

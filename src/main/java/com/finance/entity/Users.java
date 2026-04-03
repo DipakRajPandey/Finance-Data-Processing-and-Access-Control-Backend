@@ -1,5 +1,6 @@
 package com.finance.entity;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
@@ -34,6 +35,6 @@ public class Users {
 	private String password;
 	@Enumerated(EnumType.STRING)
 	private Role role;
-	
-	private boolean active=true;
+	@Column(nullable=false)
+	private Boolean active=true;
 }

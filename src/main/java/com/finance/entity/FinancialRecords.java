@@ -2,6 +2,9 @@ package com.finance.entity;
 
 import java.time.LocalDate;
 
+import org.springframework.format.annotation.DateTimeFormat;
+import org.springframework.format.annotation.DateTimeFormat.ISO;
+
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
@@ -35,6 +38,7 @@ public class FinancialRecords {
 	
 	@NotBlank(message="Category of Income/Expense is required ")
 	private String category;
+	@DateTimeFormat(iso=ISO.DATE)
 	private LocalDate date;
 	private String note;
 	@ManyToOne
