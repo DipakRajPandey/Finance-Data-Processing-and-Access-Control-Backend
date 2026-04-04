@@ -18,6 +18,8 @@ import com.finance.dto.FinancialRescordsDTO;
 import com.finance.entity.FinancialRecords;
 import com.finance.service.FinancialService;
 
+import io.swagger.v3.oas.annotations.tags.Tag;
+@Tag(name="Financial Apis")
 @RestController
 @RequestMapping("/financialrecord")
 public class FinancialRecordController {

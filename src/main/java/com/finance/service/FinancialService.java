@@ -2,6 +2,7 @@ package com.finance.service;
 
 import java.util.List;
 
+import com.finance.dto.DashboardDTO;
 import com.finance.dto.FinancialRescordsDTO;
 import com.finance.entity.FinancialRecords;
 
@@ -19,5 +20,7 @@ public List<FinancialRecords> getRecordsByCategory(String category);
 public List<FinancialRecords> getRecordsByType(String type);
 
 public List<FinancialRecords> getRecordsByDate(String date);
+
+public DashboardDTO getDashboardDetails();
 
 }

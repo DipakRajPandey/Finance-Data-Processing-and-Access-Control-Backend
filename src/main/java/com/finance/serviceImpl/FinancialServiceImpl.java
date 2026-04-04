@@ -1,12 +1,17 @@
 package com.finance.serviceImpl;
 
+import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import com.finance.dto.CategoryDTO;
+import com.finance.dto.DashboardDTO;
 import com.finance.dto.FinancialRescordsDTO;
+import com.finance.dto.MonthlyTrends;
 import com.finance.entity.FinancialRecords;
 import com.finance.entity.Role;
 import com.finance.entity.Type;
@@ -142,5 +147,48 @@ private FinancialResordsRepository fRepo;
 	    return records;
 
 		
+	}
+	@Override
+	public DashboardDTO getDashboardDetails() {
+		// TODO Auto-generated method stub
+		DashboardDTO dashboard =new DashboardDTO();
+		Double income=fRepo.getIncome(Type.INCOME) ;
+		income=(income!=null ?income:0);
+		
+		Double expense=fRepo.getIncome(Type.EXPENSE);
+		expense=(expense !=null ?expense:0);
+		
+		List<Object[]> results = fRepo.getIncomeCategoryWise();
+	    List<CategoryDTO> categoryList = new ArrayList<>();
+
+	    for (Object[] row : results) {
+	        String category = (String) row[0];       
+	        Double total = ( row[1] != null) ? (Double)row[1] : 0.0;
+	        categoryList.add(new CategoryDTO(category, total));
+	    }
+	    
+	    List<Object[]> monthly = fRepo.getMonthlyIncomeTrendsRaw();
+	    List<MonthlyTrends> monthlyTrends = new ArrayList<>();
+
+	    for (Object[] row : monthly) {
+	        int year = ((Number) row[0]).intValue();
+	        int month = ((Number) row[1]).intValue();
+	        double amount = ((Number) row[2]).doubleValue();
+
+	        // Create a LocalDate for the first day of the month
+	        LocalDate date = LocalDate.of(year, month, 1);
+	        monthlyTrends.add(new MonthlyTrends(date, amount));
+	    }
+		
+		
+		
+		
+		
+		dashboard.setTotalIncome(income );
+		dashboard.setTotalExpense(expense );
+		dashboard.setNetBalance(income-expense);
+	dashboard.setCategoryTotals(categoryList);
+	dashboard.setMonthlyTrends(monthlyTrends);
+		return dashboard;
 	}
 }

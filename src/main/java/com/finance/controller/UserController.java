@@ -18,8 +18,9 @@ import com.finance.dto.UsersDTO;
 import com.finance.entity.Users;
 import com.finance.service.UsersService;
 
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
-
+@Tag(name="Users Apis")
 @RestController
 @RequestMapping("/user")
 public class UserController {
